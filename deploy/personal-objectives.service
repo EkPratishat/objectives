@@ -1,6 +1,6 @@
 # Template. Copy to /etc/systemd/system/, adjust paths/user. Secrets live in the EnvironmentFile, NOT in this repo.
 [Unit]
-Description=Personal Objectives (goals.ekpratishat.org)
+Description=Personal Objectives (objectives.ekpratishat.org)
 After=network-online.target
 
 [Service]

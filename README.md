@@ -1,6 +1,6 @@
 # Personal Objectives
 
-Part of EkPratishat, served at `goals.ekpratishat.org`. No sign-in with the main site. People write measurable
+Part of EkPratishat, served at `objectives.ekpratishat.org`. No sign-in with the main site. People write measurable
 objectives for 2027; everything sensitive is encrypted **in the browser** with a key derived from the answer to
 a hint question, so the server (and its admin) only ever stores ciphertext.
 
