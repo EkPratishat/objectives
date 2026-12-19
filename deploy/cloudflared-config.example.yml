@@ -1,0 +1,7 @@
+# Template. Create the tunnel on the Pi (`cloudflared tunnel create ...`); credentials stay in ~/.cloudflared/, never in git.
+tunnel: <TUNNEL_ID>
+credentials-file: /home/<user>/.cloudflared/<TUNNEL_ID>.json
+ingress:
+  - hostname: goals.ekpratishat.org
+    service: http://localhost:3000
+  - service: http_status:404

@@ -1,0 +1,11 @@
+node_modules/
+.env
+*.db
+*.db-wal
+*.db-shm
+data/
+backups/
+# tunnel credentials / secrets
+*.pem
+*.key
+cloudflared-credentials*.json

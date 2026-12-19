@@ -1,0 +1,18 @@
+# Template. Copy to /etc/systemd/system/, adjust paths/user. Secrets live in the EnvironmentFile, NOT in this repo.
+[Unit]
+Description=Personal Objectives (goals.ekpratishat.org)
+After=network-online.target
+
+[Service]
+User=objectives
+WorkingDirectory=/opt/personal-objectives
+EnvironmentFile=/etc/personal-objectives.env
+ExecStart=/usr/bin/node server/index.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/personal-objectives/data
+
+[Install]
+WantedBy=multi-user.target
