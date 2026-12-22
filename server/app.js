@@ -22,12 +22,6 @@ function checkAuth(token, stored) {
 }
 const DUMMY_HASH = hashAuth('dummy');
 
-const FAKE_QUESTIONS = [
-  'What was the name of my first school?',
-  'Which street did I grow up on?',
-  'What was the first book I finished?',
-];
-
 export function createApp({ db, config, now = () => new Date() }) {
   const app = express();
   app.disable('x-powered-by');
@@ -126,13 +120,7 @@ export function createApp({ db, config, now = () => new Date() }) {
     const email = String(req.query.email || '').trim().toLowerCase();
     const u = db.prepare('SELECT hint_question, kdf_salt, kdf_params FROM users WHERE email = ?').get(email);
     if (u) return res.json({ hintQuestion: u.hint_question, kdfSalt: u.kdf_salt, kdfParams: JSON.parse(u.kdf_params) });
-    // Stable fake for unknown emails, so existence is not revealed.
-    const h = crypto.createHmac('sha256', config.sessionSecret || 'dev-only').update(email).digest();
-    res.json({
-      hintQuestion: FAKE_QUESTIONS[h[0] % FAKE_QUESTIONS.length],
-      kdfSalt: h.subarray(1, 17).toString('base64'),
-      kdfParams: { alg: 'PBKDF2-SHA256', iterations: 600000 },
-    });
+    res.status(404).json({ error: 'No account found for this email.' });
   });
 
   app.post('/api/login', authLimiter, (req, res) => {

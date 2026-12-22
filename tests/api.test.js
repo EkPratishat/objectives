@@ -43,7 +43,7 @@ async function signup(call, email, answer = 'old mill road') {
   return { r, keys, salt };
 }
 
-test('register, login with right/wrong answer, challenge hides unknown emails', async () => {
+test('register, login with right/wrong answer, unknown email is reported', async () => {
   const { server, client } = await setup();
   const a = client();
   const { r, salt } = await signup(a, 'asha@example.com');
@@ -56,9 +56,8 @@ test('register, login with right/wrong answer, challenge hides unknown emails', 
   const right = await deriveKeys('Old Mill Road', salt, fast);
   assert.equal((await b('POST', '/api/login', { email: 'asha@example.com', authToken: right.authToken })).status, 200);
   const unk = await b('GET', '/api/challenge?email=nobody@example.com');
-  assert.ok(unk.json.hintQuestion && unk.json.kdfSalt);
-  const unk2 = await b('GET', '/api/challenge?email=nobody@example.com');
-  assert.deepEqual(unk.json, unk2.json);
+  assert.equal(unk.status, 404);
+  assert.match(unk.json.error, /No account found/);
   server.closeAllConnections(); server.close();
 });
 
